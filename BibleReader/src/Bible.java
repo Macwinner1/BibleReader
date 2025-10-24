@@ -17,7 +17,6 @@ class Bible {
         return books;
     }
 
-    // Search by verse reference (e.g., "Genesis 1:1")
     public Verse findVerse(String bookName, int chapterNumber, int verseNumber) {
         Book book = books.stream()
                 .filter(b -> b.getName().equalsIgnoreCase(bookName) || b.getShortName().equalsIgnoreCase(bookName))
@@ -37,7 +36,6 @@ class Bible {
                 .orElse(null);
     }
 
-    // Search by chapter (e.g., "Genesis 1")
     public Chapter findChapter(String bookName, int chapterNumber) {
         Book book = books.stream()
                 .filter(b -> b.getName().equalsIgnoreCase(bookName) || b.getShortName().equalsIgnoreCase(bookName))
@@ -51,7 +49,6 @@ class Bible {
                 .orElse(null);
     }
 
-    // Search by keyword (case-insensitive)
     public List<Verse> searchByKeyword(String keyword) {
         List<Verse> results = new ArrayList<>();
         String lowerKeyword = keyword.toLowerCase();
