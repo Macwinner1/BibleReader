@@ -5,7 +5,6 @@ import java.util.Scanner;
 public class BibleSearchApp {
     public static void main(String[] args) {
         try {
-            // Replace with the path to your XML file
             Bible bible = BibleParser.parseXML("kjv.xml");
             Scanner scanner = new Scanner(System.in);
 
@@ -82,7 +81,6 @@ public class BibleSearchApp {
                         } else {
                             System.out.println("Verses containing '" + keyword + "':");
                             for (Verse v : results) {
-                                // Find book and chapter for context
                                 for (Book b : bible.getBooks()) {
                                     for (Chapter c : b.getChapters()) {
                                         if (c.getVerses().contains(v)) {
